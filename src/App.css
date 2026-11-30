@@ -1,0 +1,36 @@
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 16px 20px; }
+.topbar { width: min(100%, 520px); height: 62px; border-bottom: 1px solid #3a3a3c; display: flex; align-items: center; justify-content: space-between; }
+.topbar h1 { font: 800 25px 'Montserrat', sans-serif; letter-spacing: 3px; margin: 0; }
+.icon-button, .new-game-button { color: #f8f8f8; background: transparent; border: 1px solid #565758; border-radius: 5px; cursor: pointer; }
+.icon-button { width: 30px; height: 30px; font-weight: 700; }
+.new-game-button { padding: 7px 11px; font-size: 12px; }
+.game-area { width: min(100%, 520px); display: flex; flex-direction: column; align-items: center; flex: 1; }
+.message-slot { height: 42px; padding-top: 10px; font-size: 14px; font-weight: 700; color: #fff; }
+.board { display: flex; flex-direction: column; gap: 5px; margin: 4px 0 25px; }
+.board-row { display: flex; gap: 5px; }
+.tile { width: 58px; height: 58px; border: 2px solid #3a3a3c; display: grid; place-items: center; font: 700 30px 'Montserrat', sans-serif; text-transform: uppercase; }
+.tile.filled { border-color: #787c7e; animation: pop .08s ease-in-out; }
+.tile.correct, .key.correct { background: #538d4e; border-color: #538d4e; color: #fff; }
+.tile.present, .key.present { background: #b59f3b; border-color: #b59f3b; color: #fff; }
+.tile.absent, .key.absent { background: #3a3a3c; border-color: #3a3a3c; color: #fff; }
+.keyboard { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-bottom: 18px; }
+.keyboard-row { display: flex; justify-content: center; gap: 5px; }
+.key { height: 54px; min-width: 8.5%; padding: 0 5px; border: 0; border-radius: 4px; background: #818384; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.key:active { transform: scale(.96); }
+.key.wide { min-width: 15%; font-size: 11px; }
+.key.backspace { font-size: 22px; }
+footer { color: #777; font-size: 11px; padding-top: 8px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 5; background: #000a; display: grid; place-items: center; padding: 20px; }
+.modal { position: relative; width: min(100%, 360px); background: #202122; border: 1px solid #555; border-radius: 10px; padding: 28px 24px 24px; line-height: 1.55; box-shadow: 0 15px 50px #0008; }
+.modal h2 { margin: 0 0 12px; text-align: center; font: 700 23px 'Montserrat', sans-serif; }
+.modal p { color: #ddd; font-size: 14px; }
+.modal li { margin: 7px 0; font-size: 13px; }
+.modal-close { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; color: #ddd; font-size: 25px; cursor: pointer; }
+.solution { text-align: center; font: 800 28px 'Montserrat', sans-serif; letter-spacing: 5px; margin: 15px 0 20px; }
+.primary-button { display: block; margin: 18px auto 0; background: #538d4e; color: white; border: 0; border-radius: 5px; padding: 11px 20px; font-weight: 700; cursor: pointer; }
+@keyframes pop { from { transform: scale(.9); } to { transform: scale(1); } }
+@media (max-width: 420px) {
+  .tile { width: min(17vw, 54px); height: min(17vw, 54px); font-size: 25px; }
+  .key { height: 48px; min-width: 8%; font-size: 12px; }
+  .key.wide { min-width: 14%; }
+}
